@@ -1,0 +1,253 @@
+<!--
+  Portfolio - index.html
+  1) Replace placeholder text (YOUR NAME, job title, bio, project entries, links).
+  2) Save this file as index.html at the root of a GitHub Pages repo
+     - For a user site: repo name must be `yourusername.github.io`.
+     - For a project site: put this file in a project repo and enable Pages on the main branch.
+  3) Commit & push: git add index.html && git commit -m "Add portfolio" && git push
+  4) Optional: replace contact form action with your email service or use mailto link.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YOUR NAME — Portfolio</title>
+  <meta name="description" content="Portfolio of YOUR NAME — Developer / Designer / Creator" />
+  <style>
+    :root{--accent:#0ea5a4;--bg:#0f172a;--card:#0b1320;--muted:#94a3b8;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071029 0%, #081124 60%); color:#e6eef8}
+    a{color:var(--accent);text-decoration:none}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1100px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;box-shadow:0 6px 18px rgba(6,22,38,0.6)}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{font-weight:600;color:var(--muted)}
+    .container{max-width:1100px;margin:36px auto;padding:0 20px}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .intro h1{font-size:36px;margin:0 0 8px}
+    .intro p{color:var(--muted);line-height:1.6;margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);padding:10px 16px;border-radius:10px;color:#012;font-weight:700;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:var(--glass);padding:8px 10px;border-radius:999px;color:var(--muted);font-weight:600}
+
+    .projects{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+    .project h3{margin:0 0 8px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .project .links{display:flex;gap:8px;margin-top:12px}
+
+    footer{margin:60px 0 30px;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      header{padding:14px}
+    }
+    @media (max-width:640px){
+      .projects{grid-template-columns:1fr}
+      .logo{width:40px;height:40px}
+      .intro h1{font-size:28px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contact-form label{display:block;font-size:13px;margin-bottom:6px}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">Y</div>
+      <div>
+        <div style="font-weight:800">YOUR NAME</div>
+        <div class="muted" style="font-size:13px">Developer • Creator • Designer</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="btn" onclick="scrollToContact(event)">Hire me</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="intro">
+        <h1>Hi, I'm <span style="color:var(--accent)">YOUR NAME</span>.</h1>
+        <p>I'm a Product-focused developer who builds clean, accessible, and high-performance web experiences. I work on front-end apps, small teams, and solo projects that ship fast.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See projects</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+
+        <div style="margin-top:18px" class="card">
+          <div style="font-weight:700">Key skills</div>
+          <div class="skills" style="margin-top:10px">
+            <div class="chip">HTML</div>
+            <div class="chip">CSS</div>
+            <div class="chip">JavaScript</div>
+            <div class="chip">React</div>
+            <div class="chip">Git</div>
+            <div class="chip">UI/UX</div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <div style="font-weight:800">Contact</div>
+          <div class="muted" style="font-size:13px;margin-top:6px">Available for freelance & full-time</div>
+          <div style="margin-top:12px;font-weight:700">Email</div>
+          <div class="muted">youremail@example.com</div>
+          <div style="margin-top:12px;font-weight:700">Location</div>
+          <div class="muted">City, Country</div>
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <a class="btn" href="#contact">Message</a>
+            <a class="btn ghost" href="#projects">Resume</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="font-weight:800">Selected projects</div>
+          <div class="muted" style="margin-top:8px">Highlights of recent work</div>
+          <ul style="margin-top:10px">
+            <li class="muted">Project One — eCommerce UI</li>
+            <li class="muted">Project Two — Dashboard</li>
+            <li class="muted">Project Three — Landing page</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <h2 style="margin-top:38px">Projects</h2>
+      <p class="muted">A selection of projects. Click to view live or code.</p>
+
+      <div class="projects">
+        <article class="project">
+          <div>
+            <h3>Project One</h3>
+            <p class="muted">Short description — what it does and why it matters.</p>
+          </div>
+          <div class="links">
+            <a href="#" class="muted">Live</a>
+            <a href="#" class="muted">Code</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>Project Two</h3>
+            <p class="muted">Short description — product, stack, impact.</p>
+          </div>
+          <div class="links">
+            <a href="#" class="muted">Live</a>
+            <a href="#" class="muted">Code</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3>Project Three</h3>
+            <p class="muted">Short description — small case study with outcomes.</p>
+          </div>
+          <div class="links">
+            <a href="#" class="muted">Live</a>
+            <a href="#" class="muted">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:38px">
+      <h2>About</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card">
+          <h3>About me</h3>
+          <p class="muted">I build interfaces that people enjoy using. I focus on performance, accessibility, and shipping value quickly. When I'm not coding I sketch UI ideas and experiment with micro-interactions.</p>
+        </div>
+        <div class="card">
+          <h3>Experience</h3>
+          <p class="muted">Freelance — 2022–Present<br/>Company X — Frontend Developer (2020–2022)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:38px">
+      <h2>Contact</h2>
+      <p class="muted">Want to work together? Send a message.</p>
+
+      <div class="card contact-form" style="margin-top:12px">
+        <form onsubmit="handleForm(event)">
+          <div class="contact-grid">
+            <div>
+              <label>Name</label>
+              <input type="text" name="name" required />
+            </div>
+            <div>
+              <label>Email</label>
+              <input type="email" name="email" required />
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <label>Message</label>
+            <textarea name="message" rows="5" required></textarea>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" type="submit">Send message</button>
+            <button class="btn ghost" type="button" onclick="copyEmail()">Copy email</button>
+          </div>
+          <div id="formResult" class="muted" style="margin-top:10px"></div>
+        </form>
+      </div>
+
+    </section>
+
+    <footer>
+      © <span id="year"></span> YOUR NAME · Built with ❤️ using GitHub Pages
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function scrollToContact(e){ e.preventDefault(); document.querySelector('#contact').scrollIntoView({behavior:'smooth'}); }
+
+    function handleForm(e){
+      e.preventDefault();
+      const f = e.target;
+      const name = f.name.value.trim();
+      const email = f.email.value.trim();
+      const message = f.message.value.trim();
+      // simple client-side behaviour — replace with your backend or email service
+      const result = document.getElementById('formResult');
+      result.textContent = `Thanks ${name}! Your message is ready to send. (This demo does not send email.)`;
+      f.reset();
+    }
+
+    function copyEmail(){
+      navigator.clipboard && navigator.clipboard.writeText('youremail@example.com').then(()=>{
+        const r = document.getElementById('formResult'); r.textContent = 'Email copied to clipboard.';
+      }).catch(()=>{
+        alert('youremail@example.com');
+      });
+    }
+  </script>
+</body>
+</html>
